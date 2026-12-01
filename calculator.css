@@ -478,29 +478,72 @@ body {
   color: #2b1d17;
 }
 
-.td-qty {
+.td-price {
   color: #6e5f58;
 }
 
-.rate-input-box {
+.qty-input-box {
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   background-color: #ffffff;
   border: 1px solid #dfd5cd;
-  border-radius: 8px;
-  padding: 5px 10px;
-  width: 104px;
-  justify-content: space-between;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(43, 29, 23, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.rate-input-box .currency,
-.rate-input-box .edit-icon {
+.qty-input-box:hover {
+  border-color: #e0c3b3;
+}
+
+.qty-input-box:focus-within {
+  border-color: #c86d44;
+  box-shadow: 0 0 0 3px rgba(200, 109, 68, 0.15);
+}
+
+.qty-input-box .qty-unit {
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
   font-size: 11px;
   color: #8c7d76;
 }
 
-.rate-input-box input {
-  width: 52px;
+.qty-arrows {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #ece4de;
+}
+
+.qty-arrow {
+  flex: 1;
+  width: 26px;
+  border: none;
+  background-color: #fbf7f4;
+  color: #c86d44;
+  font-size: 8px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.qty-arrow + .qty-arrow {
+  border-top: 1px solid #ece4de;
+}
+
+.qty-arrow:hover {
+  background-color: #c86d44;
+  color: #ffffff;
+}
+
+.qty-arrow:active {
+  background-color: #b45c35;
+}
+
+.qty-input-box input {
+  width: 44px;
+  padding: 7px 0 7px 10px;
   background: transparent;
   -moz-appearance: textfield;
   border: none;
@@ -511,8 +554,8 @@ body {
   outline: none;
 }
 
-.rate-input-box input::-webkit-outer-spin-button,
-.rate-input-box input::-webkit-inner-spin-button {
+.qty-input-box input::-webkit-outer-spin-button,
+.qty-input-box input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }

@@ -36,7 +36,8 @@ const guestPlus = document.getElementById('guestPlus');
 const resetBtn = document.getElementById('resetSelection');
 const pills = document.querySelectorAll('.pill-btn');
 
-// selected items look like { SmallDonuts: { qty: 1, price: 200 } }
+// selected items look like { SmallDonuts: { qty: 1 } }
+// prices always come from the products list above
 let selected = {};
 let guests = 50;
 let currentFilter = 'all';
@@ -79,7 +80,7 @@ function loadEstimate() {
 function addItem(id) {
   const product = findProduct(id);
   if (!product || selected[id]) return;
-  selected[id] = { qty: 1, price: product.price };
+  selected[id] = { qty: 1 };
   render();
 }
 
@@ -156,7 +157,7 @@ function renderSummary() {
 
   ids.forEach((id) => {
     const item = selected[id];
-    const lineTotal = item.qty * item.price;
+    const lineTotal = item.qty * findProduct(id).price;
     total += lineTotal;
 
     const li = document.createElement('li');
@@ -171,7 +172,7 @@ function renderSummary() {
   perGuestPrice.textContent = peso(total / guests);
 }
 
-// step 3 table with the editable prices
+// step 3 table with the editable quantities
 function renderEstimate() {
   const ids = Object.keys(selected);
 
@@ -183,19 +184,22 @@ function renderEstimate() {
   ids.forEach((id) => {
     const product = findProduct(id);
     const item = selected[id];
-    const lineTotal = item.qty * item.price;
+    const lineTotal = item.qty * product.price;
 
     const row = document.createElement('tr');
     row.innerHTML = `
       <td class="td-product">${product.name}</td>
-      <td class="td-qty">${orderText(item.qty)}</td>
       <td>
-        <div class="rate-input-box">
-          <span class="currency">₱</span>
-          <input type="number" min="0" value="${item.price}" data-rate="${id}" aria-label="${product.name} price per order" />
-          <span class="edit-icon">✎</span>
+        <div class="qty-input-box">
+          <input type="number" min="1" step="1" value="${item.qty}" data-qty="${id}" aria-label="${product.name} number of orders" />
+          <span class="qty-unit">${item.qty === 1 ? 'order' : 'orders'}</span>
+          <div class="qty-arrows">
+            <button type="button" class="qty-arrow" data-plus="${id}" aria-label="More ${product.name}">▲</button>
+            <button type="button" class="qty-arrow" data-minus="${id}" aria-label="Less ${product.name}">▼</button>
+          </div>
         </div>
       </td>
+      <td class="td-price">${peso(product.price)}</td>
       <td class="td-total">${peso(lineTotal)}</td>
       <td class="td-delete"><button type="button" data-remove="${id}" aria-label="Delete ${product.name}">🗑</button></td>`;
     estimateRows.appendChild(row);
@@ -221,23 +225,38 @@ document.addEventListener('click', (e) => {
   } else if (btn.dataset.plus) {
     changeQty(btn.dataset.plus, 1);
   } else if (btn.dataset.minus) {
+    // the table arrows stop at 1, use the trash button to remove
+    const item = selected[btn.dataset.minus];
+    if (btn.classList.contains('qty-arrow') && item && item.qty === 1) return;
     changeQty(btn.dataset.minus, -1);
   }
 });
 
-// typing a new price only updates the totals, so the input keeps focus
+// typing a quantity updates the cards and totals but not the table,
+// so the box you are typing in keeps focus
 estimateRows.addEventListener('input', (e) => {
-  const id = e.target.dataset.rate;
+  const id = e.target.dataset.qty;
   if (!id || !selected[id]) return;
 
-  const value = Number(e.target.value);
-  selected[id].price = value > 0 ? value : 0;
+  const value = Math.floor(Number(e.target.value));
+  if (!(value >= 1)) return; // wait until it's a real number
+
+  selected[id].qty = value;
 
   const row = e.target.closest('tr');
-  row.querySelector('.td-total').textContent = peso(selected[id].qty * selected[id].price);
+  row.querySelector('.qty-unit').textContent = value === 1 ? 'order' : 'orders';
+  row.querySelector('.td-total').textContent = peso(value * findProduct(id).price);
 
+  renderCards();
   renderSummary();
   saveEstimate();
+});
+
+// leaving the box empty or at 0 puts the last good number back
+estimateRows.addEventListener('change', (e) => {
+  const id = e.target.dataset.qty;
+  if (!id || !selected[id]) return;
+  e.target.value = selected[id].qty;
 });
 
 guestMinus.addEventListener('click', () => {
@@ -271,7 +290,7 @@ loadEstimate();
 // coming from the menu page: calculator.html?add=SmallDonuts
 const addFromMenu = new URLSearchParams(window.location.search).get('add');
 if (addFromMenu && findProduct(addFromMenu) && !selected[addFromMenu]) {
-  selected[addFromMenu] = { qty: 1, price: findProduct(addFromMenu).price };
+  selected[addFromMenu] = { qty: 1 };
 }
 
 // clear ?add= from the address bar so a refresh doesn't add it again
