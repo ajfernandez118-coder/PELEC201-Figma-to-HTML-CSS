@@ -65,9 +65,9 @@
           </span>
 
           <div class="stepper-box">
-            <button type="button" class="stepper-btn" aria-label="Decrease guests">−</button>
-            <span class="stepper-value"><strong>50</strong> <small>guests</small></span>
-            <button type="button" class="stepper-btn" aria-label="Increase guests">+</button>
+            <button type="button" id="guestMinus" class="stepper-btn" aria-label="Decrease guests">−</button>
+            <span class="stepper-value"><strong id="guestCount">50</strong> <small>guests</small></span>
+            <button type="button" id="guestPlus" class="stepper-btn" aria-label="Increase guests">+</button>
           </div>
         </div>
       </section>
@@ -75,7 +75,7 @@
       <!-- Planning Disclaimer Line -->
       <div class="planning-note">
         <span class="info-icon">i</span>
-        <span>Planning example only. Rates and quantities are editable examples. Confirm all prices and order units with PICA PICA by A&amp;T.</span>
+        <span>Prices are the &quot;starts at&quot; amounts from our menu and can be edited below. Confirm final prices and order sizes with PICA PICA by A&amp;T.</span>
       </div>
 
       <!-- Two-Column Workspace -->
@@ -89,133 +89,21 @@
                 <span class="step-badge badge-terracotta">2</span>
                 <h2 class="step-heading light">Pick your crowd favorites</h2>
               </div>
-              <span class="selected-count">3 products selected</span>
+              <span id="selectedCount" class="selected-count">0 products selected</span>
             </div>
 
             <!-- Filter Pills & Full Menu Link -->
             <div class="filter-toolbar">
               <div class="filter-pills">
-                <button type="button" class="pill-btn active">All favorites</button>
-                <button type="button" class="pill-btn">Sweet</button>
-                <button type="button" class="pill-btn">Savory</button>
+                <button type="button" class="pill-btn active" data-filter="all">All favorites</button>
+                <button type="button" class="pill-btn" data-filter="sweet">Sweet</button>
+                <button type="button" class="pill-btn" data-filter="savory">Savory</button>
               </div>
               <a href="menu.html" class="full-menu-link">See full menu ↗</a>
             </div>
 
-            <!-- 6-Card Product Grid -->
-            <div class="product-grid">
-              <!-- Card 1: Small Donuts (Selected) -->
-              <article class="product-card selected">
-                <div class="card-image-wrap">
-                  <img src="images/small_donuts.png" alt="Small Donuts" />
-                  <span class="selected-badge">✓ Selected</span>
-                </div>
-                <div class="card-body">
-                  <div class="card-meta-row">
-                    <span class="category-tag">SWEET</span>
-                    <button type="button" class="remove-item" aria-label="Remove Small Donuts">×</button>
-                  </div>
-                  <h3 class="product-title">Small Donuts</h3>
-                  <div class="quantity-row">
-                    <span class="qty-label">Quantity</span>
-                    <div class="qty-stepper">
-                      <button type="button" class="qty-btn">−</button>
-                      <span class="qty-val"><strong>100</strong> <small>pcs</small></span>
-                      <button type="button" class="qty-btn">+</button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Card 2: Mini Burgers (Selected) -->
-              <article class="product-card selected">
-                <div class="card-image-wrap">
-                  <img src="images/mini_burgers.png" alt="Mini Burgers" />
-                  <span class="selected-badge">✓ Selected</span>
-                </div>
-                <div class="card-body">
-                  <div class="card-meta-row">
-                    <span class="category-tag">SAVORY</span>
-                    <button type="button" class="remove-item" aria-label="Remove Mini Burgers">×</button>
-                  </div>
-                  <h3 class="product-title">Mini Burgers</h3>
-                  <div class="quantity-row">
-                    <span class="qty-label">Quantity</span>
-                    <div class="qty-stepper">
-                      <button type="button" class="qty-btn">−</button>
-                      <span class="qty-val"><strong>50</strong> <small>pcs</small></span>
-                      <button type="button" class="qty-btn">+</button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Card 3: Tortilla Cups (Selected) -->
-              <article class="product-card selected">
-                <div class="card-image-wrap">
-                  <img src="images/tortilla_cups.png" alt="Tortilla Cups" />
-                  <span class="selected-badge">✓ Selected</span>
-                </div>
-                <div class="card-body">
-                  <div class="card-meta-row">
-                    <span class="category-tag">SAVORY</span>
-                    <button type="button" class="remove-item" aria-label="Remove Tortilla Cups">×</button>
-                  </div>
-                  <h3 class="product-title">Tortilla Cups</h3>
-                  <div class="quantity-row">
-                    <span class="qty-label">Quantity</span>
-                    <div class="qty-stepper">
-                      <button type="button" class="qty-btn">−</button>
-                      <span class="qty-val"><strong>50</strong> <small>pcs</small></span>
-                      <button type="button" class="qty-btn">+</button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Card 4: Ham & Cheese -->
-              <article class="product-card">
-                <div class="card-image-wrap">
-                  <img src="images/ham_cheese.png" alt="Ham & Cheese" />
-                </div>
-                <div class="card-body">
-                  <div class="card-meta-row">
-                    <span class="category-tag">SAVORY</span>
-                  </div>
-                  <h3 class="product-title">Ham &amp; Cheese</h3>
-                  <button type="button" class="add-estimate-btn">+ Add to estimate</button>
-                </div>
-              </article>
-
-              <!-- Card 5: Graham Balls -->
-              <article class="product-card">
-                <div class="card-image-wrap">
-                  <img src="images/graham_balls.png" alt="Graham Balls" />
-                </div>
-                <div class="card-body">
-                  <div class="card-meta-row">
-                    <span class="category-tag">SWEET</span>
-                  </div>
-                  <h3 class="product-title">Graham Balls</h3>
-                  <button type="button" class="add-estimate-btn">+ Add to estimate</button>
-                </div>
-              </article>
-
-              <!-- Card 6: Leche Flan -->
-              <article class="product-card">
-                <div class="card-image-wrap">
-                  <img src="images/leche_flan.png" alt="Leche Flan" />
-                </div>
-                <div class="card-body">
-                  <div class="card-meta-row">
-                    <span class="category-tag">SWEET</span>
-                  </div>
-                  <h3 class="product-title">Leche Flan</h3>
-                  <p class="product-note">Starts at ₱35 / cup · order size to confirm</p>
-                  <button type="button" class="add-estimate-btn">+ Add to estimate</button>
-                </div>
-              </article>
-            </div>
+            <!-- Product Grid (cards are built by calculator.js from the menu items) -->
+            <div id="productGrid" class="product-grid"></div>
           </section>
 
           <!-- Step 3: Fine-Tune Your Estimate -->
@@ -227,8 +115,8 @@
 
             <div class="fine-tune-card">
               <div class="fine-tune-top">
-                <p class="fine-tune-desc">Adjust the example rate for each selected product.</p>
-                <button type="button" class="reset-btn">Reset selection</button>
+                <p class="fine-tune-desc">Adjust the price per order if you got a different quote.</p>
+                <button type="button" id="resetSelection" class="reset-btn">Reset selection</button>
               </div>
 
               <div class="table-responsive">
@@ -237,56 +125,16 @@
                     <tr>
                       <th>PRODUCT</th>
                       <th>QUANTITY</th>
-                      <th>EXAMPLE RATE / PC</th>
+                      <th>PRICE / ORDER</th>
                       <th class="text-right">LINE TOTAL</th>
                       <th></th>
                     </tr>
                   </thead>
-                  <tbody>
-                    <tr>
-                      <td class="td-product">Small Donuts</td>
-                      <td class="td-qty">100 pcs</td>
-                      <td>
-                        <div class="rate-input-box">
-                          <span class="currency">₱</span>
-                          <input type="text" value="15" aria-label="Small Donuts rate" />
-                          <span class="edit-icon">✎</span>
-                        </div>
-                      </td>
-                      <td class="td-total">₱1,500</td>
-                      <td class="td-delete"><button type="button" aria-label="Delete row">🗑</button></td>
-                    </tr>
-                    <tr>
-                      <td class="td-product">Mini Burgers</td>
-                      <td class="td-qty">50 pcs</td>
-                      <td>
-                        <div class="rate-input-box">
-                          <span class="currency">₱</span>
-                          <input type="text" value="35" aria-label="Mini Burgers rate" />
-                          <span class="edit-icon">✎</span>
-                        </div>
-                      </td>
-                      <td class="td-total">₱1,750</td>
-                      <td class="td-delete"><button type="button" aria-label="Delete row">🗑</button></td>
-                    </tr>
-                    <tr>
-                      <td class="td-product">Tortilla Cups</td>
-                      <td class="td-qty">50 pcs</td>
-                      <td>
-                        <div class="rate-input-box">
-                          <span class="currency">₱</span>
-                          <input type="text" value="25" aria-label="Tortilla Cups rate" />
-                          <span class="edit-icon">✎</span>
-                        </div>
-                      </td>
-                      <td class="td-total">₱1,250</td>
-                      <td class="td-delete"><button type="button" aria-label="Delete row">🗑</button></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="estimateRows"></tbody>
                 </table>
               </div>
 
-              <p class="table-footnote">Line total = quantity × example rate. Change quantities on the product cards above.</p>
+              <p class="table-footnote">Line total = orders × price per order. Change quantities on the product cards above.</p>
             </div>
           </section>
         </div>
@@ -299,37 +147,24 @@
               <span class="summary-icon" aria-hidden="true">📋</span>
             </div>
 
-            <span class="planning-pill">PLANNING EXAMPLE</span>
+            <span class="planning-pill">ESTIMATE ONLY</span>
 
-            <ul class="summary-items">
-              <li>
-                <span>Small Donuts · 100 pcs</span>
-                <strong>₱1,500</strong>
-              </li>
-              <li>
-                <span>Mini Burgers · 50 pcs</span>
-                <strong>₱1,750</strong>
-              </li>
-              <li>
-                <span>Tortilla Cups · 50 pcs</span>
-                <strong>₱1,250</strong>
-              </li>
-            </ul>
+            <ul id="summaryItems" class="summary-items"></ul>
 
             <hr class="summary-divider" />
 
             <div class="total-block">
               <div class="total-label">Estimated product total</div>
-              <div class="total-amount">₱4,500</div>
+              <div id="totalAmount" class="total-amount">₱0</div>
               <div class="total-currency">Philippine peso (PHP)</div>
             </div>
 
             <div class="per-guest-box">
               <div>
                 <div class="per-guest-label">Estimated per guest</div>
-                <div class="per-guest-math">₱4,500 ÷ 50 guests</div>
+                <div id="perGuestMath" class="per-guest-math">₱0 ÷ 50 guests</div>
               </div>
-              <div class="per-guest-price">₱90</div>
+              <div id="perGuestPrice" class="per-guest-price">₱0</div>
             </div>
 
             <p class="summary-disclaimer">
@@ -375,5 +210,7 @@
       </div>
     </footer>
   </div>
+
+  <script src="calculator.js"></script>
 </body>
 </html>
