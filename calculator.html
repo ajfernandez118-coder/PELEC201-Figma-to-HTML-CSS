@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Cost Calculator | PICA PICA by A&amp;T</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="calculator.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Banner / Header -->
+    <header class="page-header">
+      <div class="header-overlay"></div>
+
+      <!-- Frosted Pill Navbar -->
+      <nav class="navbar" aria-label="Primary Navigation">
+        <a href="homepage.html" class="nav-brand">
+          <span class="logo-circle">
+            <img src="images/logo.jpg" alt="PICA PICA by A&amp;T Logo" />
+          </span>
+          <span class="brand-title">PICA PICA by A&amp;T</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="homepage.html" class="nav-link">HOME</a></li>
+          <li><a href="menu.html" class="nav-link active">MENU</a></li>
+          <li><a href="about.html" class="nav-link">ABOUT</a></li>
+          <li><a href="contact_us.html" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <!-- Breadcrumb & Hero Headline -->
+      <div class="header-content fade-in">
+        <div class="breadcrumb">MENU &nbsp;/&nbsp; EVENT COST CALCULATOR</div>
+        <h1 class="header-title">A little planning. A sweeter celebration.</h1>
+        <p class="header-subtitle">
+          Choose your Pica Pica favorites, set your quantities, and get an idea of your event budget<br />
+          before you inquire.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Calculator Body -->
+    <main class="calculator-container fade-in">
+      <!-- Step 1: Guest Count Card -->
+      <section class="step-one-card">
+        <div class="step-one-left">
+          <div class="step-title-row">
+            <span class="step-badge badge-soft">1</span>
+            <h2 class="step-heading dark">Let’s plan your gathering</h2>
+          </div>
+          <p class="step-subtext">Add your guest count to see the estimated spend per guest.</p>
+        </div>
+
+        <div class="step-one-right">
+          <span class="guest-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c86d44" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            How many guests?
+          </span>
+
+          <div class="stepper-box">
+            <button type="button" class="stepper-btn" aria-label="Decrease guests">−</button>
+            <span class="stepper-value"><strong>50</strong> <small>guests</small></span>
+            <button type="button" class="stepper-btn" aria-label="Increase guests">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planning Disclaimer Line -->
+      <div class="planning-note">
+        <span class="info-icon">i</span>
+        <span>Planning example only. Rates and quantities are editable examples. Confirm all prices and order units with PICA PICA by A&amp;T.</span>
+      </div>
+
+      <!-- Two-Column Workspace -->
+      <div class="workspace-grid">
+        <!-- Left Column: Steps 2 & 3 -->
+        <div class="left-column">
+          <!-- Step 2: Pick Your Crowd Favorites -->
+          <section class="step-section">
+            <div class="section-header-row">
+              <div class="step-title-row">
+                <span class="step-badge badge-terracotta">2</span>
+                <h2 class="step-heading light">Pick your crowd favorites</h2>
+              </div>
+              <span class="selected-count">3 products selected</span>
+            </div>
+
+            <!-- Filter Pills & Full Menu Link -->
+            <div class="filter-toolbar">
+              <div class="filter-pills">
+                <button type="button" class="pill-btn active">All favorites</button>
+                <button type="button" class="pill-btn">Sweet</button>
+                <button type="button" class="pill-btn">Savory</button>
+              </div>
+              <a href="menu.html" class="full-menu-link">See full menu ↗</a>
+            </div>
+
+            <!-- 6-Card Product Grid -->
+            <div class="product-grid">
+              <!-- Card 1: Small Donuts (Selected) -->
+              <article class="product-card selected">
+                <div class="card-image-wrap">
+                  <img src="images/small_donuts.png" alt="Small Donuts" />
+                  <span class="selected-badge">✓ Selected</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta-row">
+                    <span class="category-tag">SWEET</span>
+                    <button type="button" class="remove-item" aria-label="Remove Small Donuts">×</button>
+                  </div>
+                  <h3 class="product-title">Small Donuts</h3>
+                  <div class="quantity-row">
+                    <span class="qty-label">Quantity</span>
+                    <div class="qty-stepper">
+                      <button type="button" class="qty-btn">−</button>
+                      <span class="qty-val"><strong>100</strong> <small>pcs</small></span>
+                      <button type="button" class="qty-btn">+</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2: Mini Burgers (Selected) -->
+              <article class="product-card selected">
+                <div class="card-image-wrap">
+                  <img src="images/mini_burgers.png" alt="Mini Burgers" />
+                  <span class="selected-badge">✓ Selected</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta-row">
+                    <span class="category-tag">SAVORY</span>
+                    <button type="button" class="remove-item" aria-label="Remove Mini Burgers">×</button>
+                  </div>
+                  <h3 class="product-title">Mini Burgers</h3>
+                  <div class="quantity-row">
+                    <span class="qty-label">Quantity</span>
+                    <div class="qty-stepper">
+                      <button type="button" class="qty-btn">−</button>
+                      <span class="qty-val"><strong>50</strong> <small>pcs</small></span>
+                      <button type="button" class="qty-btn">+</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3: Tortilla Cups (Selected) -->
+              <article class="product-card selected">
+                <div class="card-image-wrap">
+                  <img src="images/tortilla_cups.png" alt="Tortilla Cups" />
+                  <span class="selected-badge">✓ Selected</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta-row">
+                    <span class="category-tag">SAVORY</span>
+                    <button type="button" class="remove-item" aria-label="Remove Tortilla Cups">×</button>
+                  </div>
+                  <h3 class="product-title">Tortilla Cups</h3>
+                  <div class="quantity-row">
+                    <span class="qty-label">Quantity</span>
+                    <div class="qty-stepper">
+                      <button type="button" class="qty-btn">−</button>
+                      <span class="qty-val"><strong>50</strong> <small>pcs</small></span>
+                      <button type="button" class="qty-btn">+</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4: Ham & Cheese -->
+              <article class="product-card">
+                <div class="card-image-wrap">
+                  <img src="images/ham_cheese.png" alt="Ham & Cheese" />
+                </div>
+                <div class="card-body">
+                  <div class="card-meta-row">
+                    <span class="category-tag">SAVORY</span>
+                  </div>
+                  <h3 class="product-title">Ham &amp; Cheese</h3>
+                  <button type="button" class="add-estimate-btn">+ Add to estimate</button>
+                </div>
+              </article>
+
+              <!-- Card 5: Graham Balls -->
+              <article class="product-card">
+                <div class="card-image-wrap">
+                  <img src="images/graham_balls.png" alt="Graham Balls" />
+                </div>
+                <div class="card-body">
+                  <div class="card-meta-row">
+                    <span class="category-tag">SWEET</span>
+                  </div>
+                  <h3 class="product-title">Graham Balls</h3>
+                  <button type="button" class="add-estimate-btn">+ Add to estimate</button>
+                </div>
+              </article>
+
+              <!-- Card 6: Leche Flan -->
+              <article class="product-card">
+                <div class="card-image-wrap">
+                  <img src="images/leche_flan.png" alt="Leche Flan" />
+                </div>
+                <div class="card-body">
+                  <div class="card-meta-row">
+                    <span class="category-tag">SWEET</span>
+                  </div>
+                  <h3 class="product-title">Leche Flan</h3>
+                  <p class="product-note">Starts at ₱35 / cup · order size to confirm</p>
+                  <button type="button" class="add-estimate-btn">+ Add to estimate</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Step 3: Fine-Tune Your Estimate -->
+          <section class="step-section">
+            <div class="step-title-row">
+              <span class="step-badge badge-terracotta">3</span>
+              <h2 class="step-heading light">Fine-tune your estimate</h2>
+            </div>
+
+            <div class="fine-tune-card">
+              <div class="fine-tune-top">
+                <p class="fine-tune-desc">Adjust the example rate for each selected product.</p>
+                <button type="button" class="reset-btn">Reset selection</button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="estimate-table">
+                  <thead>
+                    <tr>
+                      <th>PRODUCT</th>
+                      <th>QUANTITY</th>
+                      <th>EXAMPLE RATE / PC</th>
+                      <th class="text-right">LINE TOTAL</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="td-product">Small Donuts</td>
+                      <td class="td-qty">100 pcs</td>
+                      <td>
+                        <div class="rate-input-box">
+                          <span class="currency">₱</span>
+                          <input type="text" value="15" aria-label="Small Donuts rate" />
+                          <span class="edit-icon">✎</span>
+                        </div>
+                      </td>
+                      <td class="td-total">₱1,500</td>
+                      <td class="td-delete"><button type="button" aria-label="Delete row">🗑</button></td>
+                    </tr>
+                    <tr>
+                      <td class="td-product">Mini Burgers</td>
+                      <td class="td-qty">50 pcs</td>
+                      <td>
+                        <div class="rate-input-box">
+                          <span class="currency">₱</span>
+                          <input type="text" value="35" aria-label="Mini Burgers rate" />
+                          <span class="edit-icon">✎</span>
+                        </div>
+                      </td>
+                      <td class="td-total">₱1,750</td>
+                      <td class="td-delete"><button type="button" aria-label="Delete row">🗑</button></td>
+                    </tr>
+                    <tr>
+                      <td class="td-product">Tortilla Cups</td>
+                      <td class="td-qty">50 pcs</td>
+                      <td>
+                        <div class="rate-input-box">
+                          <span class="currency">₱</span>
+                          <input type="text" value="25" aria-label="Tortilla Cups rate" />
+                          <span class="edit-icon">✎</span>
+                        </div>
+                      </td>
+                      <td class="td-total">₱1,250</td>
+                      <td class="td-delete"><button type="button" aria-label="Delete row">🗑</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="table-footnote">Line total = quantity × example rate. Change quantities on the product cards above.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Sticky Event Estimate Sidebar -->
+        <aside class="right-column">
+          <div class="estimate-summary-card">
+            <div class="summary-header">
+              <h2 class="summary-title">Your event estimate</h2>
+              <span class="summary-icon" aria-hidden="true">📋</span>
+            </div>
+
+            <span class="planning-pill">PLANNING EXAMPLE</span>
+
+            <ul class="summary-items">
+              <li>
+                <span>Small Donuts · 100 pcs</span>
+                <strong>₱1,500</strong>
+              </li>
+              <li>
+                <span>Mini Burgers · 50 pcs</span>
+                <strong>₱1,750</strong>
+              </li>
+              <li>
+                <span>Tortilla Cups · 50 pcs</span>
+                <strong>₱1,250</strong>
+              </li>
+            </ul>
+
+            <hr class="summary-divider" />
+
+            <div class="total-block">
+              <div class="total-label">Estimated product total</div>
+              <div class="total-amount">₱4,500</div>
+              <div class="total-currency">Philippine peso (PHP)</div>
+            </div>
+
+            <div class="per-guest-box">
+              <div>
+                <div class="per-guest-label">Estimated per guest</div>
+                <div class="per-guest-math">₱4,500 ÷ 50 guests</div>
+              </div>
+              <div class="per-guest-price">₱90</div>
+            </div>
+
+            <p class="summary-disclaimer">
+              Products only. Delivery, styling, setup, and any add-on items are not included.
+            </p>
+
+            <a href="contact_us.html" class="inquire-btn">Inquire Now</a>
+
+            <p class="inquire-subnote">
+              Send your selection to confirm pricing, availability, and order sizes.
+            </p>
+          </div>
+
+          <!-- Info Note Card Below Summary -->
+          <div class="spread-info-card">
+            <div class="spread-title">
+              <span class="spread-icon">🍴</span>
+              <strong>A spread made for your event</strong>
+            </div>
+            <p class="spread-text">
+              Guest count helps you budget, not calculate portions. We’ll help you confirm the right mix and quantities for your celebration.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Bottom Dark Brown Footer Bar -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span class="logo-circle footer-logo">
+          <img src="images/logo.jpg" alt="PICA PICA by A&amp;T Logo" />
+        </span>
+        <div class="footer-brand-info">
+          <div class="footer-title">PICA PICA by A&amp;T</div>
+          <div class="footer-tagline">Bite-sized favorites. Beautiful celebrations.</div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <a href="menu.html" class="footer-link">Explore the menu</a>
+        <a href="contact_us.html" class="footer-link">Contact us</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

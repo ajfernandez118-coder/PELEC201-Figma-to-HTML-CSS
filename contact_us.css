@@ -1,0 +1,169 @@
+body {
+  color: #4a3529;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36px 56px 64px;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(247, 243, 238, 0.86) 0%,
+      rgba(232, 221, 215, 0.84) 60%,
+      rgba(196, 174, 163, 0.88) 100%
+    ),
+    url('images/pica_pica.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 1020px;
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 48px;
+  align-items: start;
+  margin-top: 48px;
+}
+
+.contact-info-side {
+  padding-top: 20px;
+}
+
+.heading-group {
+  text-align: center;
+  max-width: 410px;
+  margin-bottom: 40px;
+}
+
+.heading-group h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #432e23;
+  margin-bottom: 8px;
+}
+
+.heading-group p {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1f1714;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 36px;
+}
+
+.info-text h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #533b2e;
+  margin-bottom: 6px;
+}
+
+.info-text a {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1a1412;
+  text-decoration: none;
+}
+
+.info-text a:hover {
+  text-decoration: underline;
+}
+
+.form-card {
+  background-color: #f8f5f2;
+  border-radius: 16px;
+  padding: 28px 36px;
+  box-shadow: 0 14px 32px rgba(42, 28, 20, 0.25);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1c1614;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #dfd5cd;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #1c1614;
+}
+
+.form-group textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.submit-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn-submit {
+  background-color: #c86d44;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  border: none;
+  border-radius: 10px;
+  width: 215px;
+  height: 46px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-submit:hover {
+  background-color: #b45c35;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 780px) {
+  .page-wrapper {
+    padding: 18px 20px 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .heading-group {
+    max-width: 100%;
+  }
+
+  .info-list {
+    padding-left: 0;
+  }
+}
