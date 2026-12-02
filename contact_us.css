@@ -156,7 +156,9 @@ body {
 @media (max-width: 900px) {
   .contact-container {
     grid-template-columns: 1fr;
-    max-width: 520px;
+    max-width: 560px;
+    gap: 32px;
+    margin-top: 36px;
   }
 
   .heading-group {
@@ -165,5 +167,56 @@ body {
 
   .info-list {
     padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-wrapper {
+    padding: 14px 14px 28px;
+  }
+
+  .contact-container {
+    gap: 26px;
+    margin-top: 26px;
+  }
+
+  .contact-info-side {
+    padding-top: 0;
+  }
+
+  .heading-group {
+    margin-bottom: 22px;
+  }
+
+  .heading-group h1 {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+
+  .info-list {
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+  }
+
+  .info-text a {
+    overflow-wrap: anywhere;
+  }
+
+  .form-card {
+    width: 100%;
+    padding: 22px 18px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+  }
+
+  .form-group textarea {
+    min-height: 120px;
+  }
+
+  .btn-submit {
+    width: min(100%, 215px);
   }
 }
