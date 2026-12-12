@@ -364,6 +364,186 @@ body {
   background-color: rgba(200, 109, 68, 0.3);
 }
 
+/* Sections below the hero */
+.home-section {
+  padding: 48px 56px;
+  text-align: center;
+}
+
+.home-section:nth-of-type(even) {
+  background-color: #362419;
+}
+
+.home-heading h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.home-heading h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 2px;
+  margin: 8px auto 0;
+  background-color: #c86d44;
+}
+
+.home-heading p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.favorites-grid {
+  max-width: 1100px;
+  margin: 28px auto 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.favorite-card {
+  display: block;
+  padding: 10px 10px 12px;
+  background-color: #f7f3ee;
+  border-radius: 16px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.favorite-card:hover {
+  transform: translateY(-3px);
+}
+
+.favorite-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.favorite-card span {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #c88a58;
+}
+
+.home-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: #f3d5c2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-link:hover {
+  text-decoration: underline;
+}
+
+.package-mini-grid {
+  max-width: 1100px;
+  margin: 28px auto 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.package-mini {
+  padding: 22px 20px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+}
+
+.package-mini.featured {
+  border: 2px solid #c86d44;
+}
+
+.package-mini-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e09a72;
+}
+
+.package-mini h3 {
+  margin-top: 6px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.package-mini p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.package-mini strong {
+  display: block;
+  margin-top: 12px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+}
+
+.home-btn {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 12px 28px;
+  border: 1.5px solid #c86d44;
+  border-radius: 10px;
+  background-color: #c86d44;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.home-btn:hover {
+  background-color: #b45c35;
+  transform: translateY(-1px);
+}
+
+.home-btn.outline {
+  background-color: transparent;
+}
+
+.home-btn.outline:hover {
+  background-color: rgba(200, 109, 68, 0.3);
+}
+
+.home-quote blockquote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 3.4vw, 38px);
+  font-style: italic;
+  color: #ffffff;
+}
+
+.home-quote p {
+  margin-top: 12px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.home-quote-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
 @media (max-width: 1024px) {
   .hero-section {
     background-size: cover;
@@ -390,6 +570,44 @@ body {
 
   .hero-actions .cta-button {
     width: min(100%, 280px);
+  }
+
+  .home-section {
+    padding: 32px 16px;
+  }
+
+  .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .favorite-card {
+    padding: 6px 6px 8px;
+  }
+
+  .favorite-card span {
+    font-size: 14px;
+  }
+
+  .package-mini-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .package-mini {
+    padding: 16px;
+  }
+
+  .home-quote-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home-quote-actions .home-btn {
+    width: min(100%, 280px);
+    margin-top: 14px;
   }
 
   .modal-card {
