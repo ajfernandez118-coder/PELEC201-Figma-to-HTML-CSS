@@ -35,12 +35,17 @@ body {
 
 .contact-info-side {
   padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .heading-group {
   text-align: center;
-  max-width: 410px;
-  margin-bottom: 40px;
+  width: 100%;
+  max-width: 440px;
+  margin-bottom: 32px;
 }
 
 .heading-group h1 {
@@ -53,6 +58,7 @@ body {
 }
 
 .heading-group p {
+  text-wrap: balance;
   font-size: 0.92rem;
   font-weight: 700;
   color: #1f1714;
@@ -61,8 +67,7 @@ body {
 .info-list {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding-left: 36px;
+  gap: 24px;
 }
 
 .info-text h2 {
@@ -86,11 +91,11 @@ body {
 
 .plan-links {
   margin-top: 32px;
-  margin-left: 36px;
   padding: 16px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px 14px;
   max-width: 410px;
   background-color: rgba(255, 255, 255, 0.6);
@@ -218,12 +223,7 @@ body {
     max-width: 100%;
   }
 
-  .info-list {
-    padding-left: 0;
-  }
-
   .plan-links {
-    margin-left: 0;
     max-width: 100%;
   }
 }
