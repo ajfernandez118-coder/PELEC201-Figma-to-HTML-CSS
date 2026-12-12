@@ -20,6 +20,7 @@
       <ul class="nav-links">
         <li><a href="homepage.html" class="nav-link">HOME</a></li>
         <li><a href="menu.html" class="nav-link">MENU</a></li>
+        <li><a href="packages.html" class="nav-link">PACKAGES</a></li>
         <li><a href="about.html" class="nav-link">ABOUT</a></li>
         <li><a href="contact_us.html" class="nav-link active">CONTACT</a></li>
       </ul>
@@ -29,7 +30,7 @@
       <section class="contact-info-side">
         <div class="heading-group">
           <h1>Contact Us</h1>
-          <p>for more info, just contact us</p>
+          <p>Ask about a package, check a date, or plan a custom spread.</p>
         </div>
 
         <div class="info-list">
@@ -54,10 +55,18 @@
             </div>
           </div>
         </div>
+
+        <div class="plan-links">
+          <p>Still deciding?</p>
+          <a href="packages.html">See our packages</a>
+          <a href="calculator.html">Estimate your order</a>
+        </div>
       </section>
 
       <section class="form-card">
-        <form action="#" method="POST">
+        <form id="inquiryForm" action="#" method="POST">
+          <p id="packageNote" class="package-chip" hidden></p>
+
           <div class="form-group">
             <label for="first-name">First Name</label>
             <input type="text" id="first-name" name="first_name" placeholder="Please enter your first name..." required />
@@ -73,13 +82,25 @@
             <input type="email" id="email" name="email" placeholder="Please enter your email.." required />
           </div>
 
+          <div class="form-row">
+            <div class="form-group">
+              <label for="event-date">Event Date</label>
+              <input type="date" id="event-date" name="event_date" />
+            </div>
+
+            <div class="form-group">
+              <label for="guests">Number of Guests</label>
+              <input type="number" id="guests" name="guests" min="1" placeholder="e.g. 50" />
+            </div>
+          </div>
+
           <div class="form-group">
             <label for="message">Your Message</label>
             <textarea id="message" name="message" placeholder="Type here your message.." required></textarea>
           </div>
 
           <div class="submit-wrapper">
-            <button type="submit" class="btn-submit">SUBMIT</button>
+            <button type="submit" class="btn-submit">SEND INQUIRY</button>
           </div>
         </form>
       </section>
@@ -99,8 +120,11 @@
 
     <div class="footer-right">
       <a href="menu.html" class="footer-link">Explore the menu</a>
+      <a href="packages.html" class="footer-link">Packages</a>
       <a href="contact_us.html" class="footer-link">Contact us</a>
     </div>
   </footer>
+
+  <script src="contact.js"></script>
 </body>
-</html>
+</html>
