@@ -108,6 +108,49 @@ body {
   transform: translateY(-1px);
 }
 
+.hero-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hero-actions .cta-button {
+  margin-top: 0;
+  width: auto;
+  padding: 0 26px;
+  text-decoration: none;
+}
+
+.cta-outline {
+  background-color: rgba(43, 28, 21, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+
+.cta-outline:hover {
+  background-color: rgba(43, 28, 21, 0.92);
+}
+
+.offer-link {
+  margin-top: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.offer-link:hover {
+  color: #f3d5c2;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -312,6 +355,15 @@ body {
   transform: translateY(-1px);
 }
 
+.see-packages-btn {
+  background-color: transparent;
+  border: 1.5px solid #c86d44;
+}
+
+.see-packages-btn:hover {
+  background-color: rgba(200, 109, 68, 0.3);
+}
+
 @media (max-width: 1024px) {
   .hero-section {
     background-size: cover;
@@ -328,6 +380,16 @@ body {
     margin-top: 60px;
     padding-left: 0;
     align-items: center;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-actions .cta-button {
+    width: min(100%, 280px);
   }
 
   .modal-card {

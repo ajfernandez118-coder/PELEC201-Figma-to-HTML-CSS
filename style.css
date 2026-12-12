@@ -198,12 +198,13 @@ body {
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
   }
 
   .nav-link {
-    padding: 6px 12px;
-    font-size: 12px;
+    padding: 6px 8px;
+    font-size: 11px;
+    letter-spacing: 0.3px;
   }
 
   .site-footer {
@@ -214,5 +215,20 @@ body {
 
   .footer-left {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar {
+    padding: 10px 8px;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 6px 7px;
+    letter-spacing: 0;
   }
 }

@@ -37,7 +37,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      padding: 36px 56px 64px;
+      padding: 36px 56px 40px;
       overflow: hidden;
     }
 
@@ -69,7 +69,7 @@
       z-index: 2;
       width: 100%;
       max-width: 1220px;
-      margin: 48px auto 0;
+      margin: 36px auto 0;
     }
 
     .hero {
@@ -126,18 +126,16 @@
       z-index: 2;
       width: 100%;
       max-width: 1220px;
-      margin: 28px auto 0;
-      padding: 0 0 24px;
+      margin: 24px auto 0;
+      padding: 0;
       list-style: none;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      column-gap: 24px;
-      row-gap: 32px;
+      gap: 18px;
     }
 
     .menu-card {
-      min-height: 280px;
-      padding: 16px 16px 12px;
+      padding: 10px 10px 4px;
       display: flex;
       flex-direction: column;
       background-color: var(--cream);
@@ -155,8 +153,8 @@
     .best-selling {
       position: relative;
       z-index: 2;
-      margin: 56px auto 0;
-      padding: 28px 32px 36px;
+      margin: 36px auto 0;
+      padding: 24px 28px 28px;
       background-color: rgba(43, 28, 21, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 20px;
@@ -167,7 +165,7 @@
     .section-heading {
       position: relative;
       z-index: 2;
-      margin: 56px 0 0;
+      margin: 40px 0 0;
       text-align: center;
     }
 
@@ -200,11 +198,11 @@
     }
 
     .best-grid {
-      margin-top: 28px;
+      margin-top: 22px;
       list-style: none;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
+      gap: 18px;
     }
 
     .best-card {
@@ -230,9 +228,9 @@
     }
 
     .photo-space {
-      height: 185px;
+      aspect-ratio: 4 / 3;
       flex-shrink: 0;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       background-color: #ffffff;
     }
@@ -248,10 +246,58 @@
       margin: 0;
       text-align: center;
       color: var(--caramel);
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 700;
       line-height: 1.15;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+    }
+
+    .menu-next {
+      margin-top: 32px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background-color: rgba(43, 28, 21, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+    }
+
+    .menu-next p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .menu-next-actions {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .menu-next-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1.5px solid #c86d44;
+      border-radius: 10px;
+      background-color: #c86d44;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 15px;
+      transition: background-color 0.2s ease;
+    }
+
+    .menu-next-btn:hover {
+      background-color: #b45c35;
+    }
+
+    .menu-next-btn.outline {
+      background-color: transparent;
+    }
+
+    .menu-next-btn.outline:hover {
+      background-color: rgba(200, 109, 68, 0.25);
     }
 
     dialog {
@@ -351,12 +397,11 @@
     }
 
     .open-modal-btn {
-      flex: 1;
-      margin-top: 10px;
+      margin-top: 4px;
       background-color: transparent;
       color: var(--caramel);
-      padding: 10px 0px;
-      font-size: 25px;
+      padding: 8px 0px;
+      font-size: 17px;
       font-weight: 600;
       border: none;
       border-radius: 10px;
@@ -388,45 +433,64 @@
 
     @media (max-width: 780px) {
       .hero-section {
-        padding: 18px 20px 36px;
+        padding: 18px 14px 28px;
+      }
+
+      #menu {
+        margin-top: 24px;
       }
 
       .menu-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: 10px;
-        row-gap: 18px;
+        gap: 10px;
       }
 
       .menu-card {
-        min-height: 0;
-        aspect-ratio: 3 / 4;
-        padding: 8px 8px 6px;
+        padding: 6px 6px 2px;
         border-radius: 12px;
       }
 
       .photo-space {
-        height: auto;
-        flex: 1 1 0;
-        min-height: 0;
+        aspect-ratio: 1 / 1;
+        border-radius: 8px;
       }
 
       .menu-card h3 {
-        font-size: 15px;
+        font-size: 13px;
       }
 
       .open-modal-btn {
-        flex: 0 0 auto;
-        padding: 4px 0;
-        font-size: 16px;
+        padding: 6px 0;
       }
 
       .best-selling {
-        padding: 20px 14px 24px;
+        margin-top: 28px;
+        padding: 18px 12px 16px;
       }
 
       .best-grid {
-        column-gap: 14px;
-        row-gap: 18px;
+        margin-top: 16px;
+        gap: 10px;
+      }
+
+      .section-heading {
+        margin-top: 28px;
+      }
+
+      .menu-next {
+        margin-top: 24px;
+        padding: 16px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .menu-next-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+
+      .menu-next-btn {
+        text-align: center;
       }
 
       dialog[open] {
@@ -455,6 +519,7 @@
         <ul class="nav-links">
           <li><a href="homepage.html" class="nav-link">HOME</a></li>
           <li><a href="menu.html" class="nav-link active">MENU</a></li>
+          <li><a href="packages.html" class="nav-link">PACKAGES</a></li>
           <li><a href="about.html" class="nav-link">ABOUT</a></li>
           <li><a href="contact_us.html" class="nav-link">CONTACT</a></li>
         </ul>
@@ -464,7 +529,7 @@
         <section class="hero" aria-labelledby="menu-title">
           <h1 id="menu-title">MENU</h1>
           <h2>SEE WHAT’S AVAILABLE!</h2>
-          <p><a href="calculator.html">Get an estimate NOW!</a></p>
+          <p><a href="calculator.html">Estimate your order now</a></p>
         </section>
 
         <!-- Best Selling: to change it, swap these cards with any card from the full menu below -->
@@ -616,7 +681,7 @@
             <div class="photo-space">
               <img src="images/products/OreoGrahamJelly.png" alt="Graham/Jelly">
             </div>
-            <button type="button" class="open-modal-btn" command="show-modal" commandfor="GrahamJellyModal"><h3>Graham/Jelly</h3></button>
+            <button type="button" class="open-modal-btn" command="show-modal" commandfor="GrahamJellyModal"><h3>Graham/<wbr>Jelly</h3></button>
           </li>
 
           <li class="menu-card">
@@ -654,6 +719,14 @@
             <button type="button" class="open-modal-btn" command="show-modal" commandfor="PutoRiceModal"><h3>Puto Rice</h3></button>
           </li>
         </ul>
+
+        <section class="menu-next" aria-label="Plan your order">
+          <p>Not sure what to pick? Start with a ready-made package or build your own estimate.</p>
+          <div class="menu-next-actions">
+            <a href="packages.html" class="menu-next-btn">See packages</a>
+            <a href="calculator.html" class="menu-next-btn outline">Estimate your order</a>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -930,9 +1003,10 @@
 
       <div class="footer-right">
         <a href="menu.html" class="footer-link">Explore the menu</a>
+        <a href="packages.html" class="footer-link">Packages</a>
         <a href="contact_us.html" class="footer-link">Contact us</a>
       </div>
     </footer>
   </div>
 </body>
-</html>
+</html>
